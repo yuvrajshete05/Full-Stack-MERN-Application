@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const mongoose = require('mongoose');
 const Location = require('./models/StateCity');
 require('dotenv').config();
 
@@ -32,7 +31,6 @@ const seedData = [
   { state: 'Uttar Pradesh', cities: ['Lucknow', 'Kanpur', 'Ghaziabad', 'Agra', 'Varanasi'] },
   { state: 'Uttarakhand', cities: ['Dehradun', 'Haridwar', 'Roorkee', 'Haldwani', 'Nainital'] },
   { state: 'West Bengal', cities: ['Kolkata', 'Howrah', 'Durgapur', 'Asansol', 'Siliguri'] },
-  // Union Territories
   { state: 'Delhi', cities: ['New Delhi', 'Delhi', 'Dwarka', 'Rohini', 'Saket'] },
   { state: 'Puducherry', cities: ['Puducherry', 'Karaikal', 'Mahe', 'Yanam'] },
   { state: 'Chandigarh', cities: ['Chandigarh'] },
@@ -49,11 +47,11 @@ mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/assignmentD
 .then(async () => {
   console.log('MongoDB Connected. Seeding database...');
 
-  // Optional: clear existing data before seeding
+
   await Location.deleteMany({});
   console.log('Existing location data cleared.');
 
-  // Insert new data
+
   await Location.insertMany(seedData);
   console.log('Database seeded successfully!');
   mongoose.connection.close();

@@ -3,7 +3,7 @@ const router = express.Router();
 const User = require('../models/User');
 const Location = require('../models/StateCity');
 
-// Route to get only states (for state dropdown)
+
 router.get('/states', async (req, res) => {
   try {
     const states = await Location.find({}, 'state');
@@ -13,7 +13,7 @@ router.get('/states', async (req, res) => {
   }
 });
 
-// Route to get states and cities (for dependent dropdowns)
+
 router.get('/locations', async (req, res) => {
   try {
     const locations = await Location.find({});
@@ -23,7 +23,7 @@ router.get('/locations', async (req, res) => {
   }
 });
 
-// New route to get cities for a specific state
+
 router.get('/locations/:state', async (req, res) => {
   try {
     const stateName = req.params.state;
@@ -39,7 +39,7 @@ router.get('/locations/:state', async (req, res) => {
 });
 
 
-// Route to get all users (Read operation)
+
 router.get('/users', async (req, res) => {
   try {
     const users = await User.find({});
@@ -49,7 +49,7 @@ router.get('/users', async (req, res) => {
   }
 });
 
-// Route to create a new user (Create operation)
+
 router.post('/users', async (req, res) => {
   try {
     const newUser = new User(req.body);
@@ -60,7 +60,7 @@ router.post('/users', async (req, res) => {
   }
 });
 
-// Route to get a single user by ID (for Edit)
+
 router.get('/users/:id', async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
@@ -73,7 +73,7 @@ router.get('/users/:id', async (req, res) => {
   }
 });
 
-// Route to update a user (Update operation)
+
 router.put('/users/:id', async (req, res) => {
   try {
     const updatedUser = await User.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
@@ -86,7 +86,7 @@ router.put('/users/:id', async (req, res) => {
   }
 });
 
-// Route to delete a user (Delete operation)
+
 router.delete('/users/:id', async (req, res) => {
   try {
     const user = await User.findByIdAndDelete(req.params.id);
